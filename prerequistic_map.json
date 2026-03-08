@@ -1,0 +1,107 @@
+{
+  "unit": "Unit 1 - Diversity in the Living World",
+  "concept_prerequisite_map": [
+    {
+      "concept": "Biodiversity",
+      "prerequisites": []
+    },
+    {
+      "concept": "Identification",
+      "prerequisites": [
+        "Biodiversity"
+      ]
+    },
+    {
+      "concept": "Nomenclature",
+      "prerequisites": [
+        "Identification"
+      ]
+    },
+    {
+      "concept": "Binomial Nomenclature",
+      "prerequisites": [
+        "Nomenclature"
+      ]
+    },
+    {
+      "concept": "Classification",
+      "prerequisites": [
+        "Identification"
+      ]
+    },
+    {
+      "concept": "Taxon/Taxa",
+      "prerequisites": [
+        "Classification"
+      ]
+    },
+    {
+      "concept": "Taxonomy",
+      "prerequisites": [
+        "Identification",
+        "Nomenclature",
+        "Classification"
+      ]
+    },
+    {
+      "concept": "Systematics",
+      "prerequisites": [
+        "Taxonomy"
+      ]
+    },
+    {
+      "concept": "Species",
+      "prerequisites": [
+        "Taxon/Taxa"
+      ]
+    },
+    {
+      "concept": "Genus",
+      "prerequisites": [
+        "Species"
+      ]
+    },
+    {
+      "concept": "Family",
+      "prerequisites": [
+        "Genus"
+      ]
+    },
+    {
+      "concept": "Order",
+      "prerequisites": [
+        "Family"
+      ]
+    },
+    {
+      "concept": "Class",
+      "prerequisites": [
+        "Order"
+      ]
+    },
+    {
+      "concept": "Phylum/Division",
+      "prerequisites": [
+        "Class"
+      ]
+    },
+    {
+      "concept": "Kingdom",
+      "prerequisites": [
+        "Phylum/Division"
+      ]
+    },
+    {
+      "concept": "Taxonomic Hierarchy",
+      "prerequisites": [
+        "Species",
+        "Genus",
+        "Family",
+        "Order",
+        "Class",
+        "Phylum/Division",
+        "Kingdom"
+      ]
+    }
+  ]
+}

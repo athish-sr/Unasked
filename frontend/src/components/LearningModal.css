@@ -1,0 +1,430 @@
+/* ═══════════════════════════════════════
+   LEARNING MODAL — Activities & Games
+   ═══════════════════════════════════════ */
+
+.learning-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(4, 5, 12, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.learning-modal.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: rgba(13, 14, 27, 0.95);
+  border-radius: var(--radius-2xl);
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 36px;
+  position: relative;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.07);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  animation: modalSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalSlideIn {
+  from { opacity: 0; transform: scale(0.95) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+  background: var(--bad-bg);
+  color: var(--bad);
+  border-color: rgba(248, 113, 113, 0.35);
+  transform: scale(1.05);
+}
+
+/* ── Activity Selector ── */
+
+.activity-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.activity-card-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-card {
+  background: var(--gradient-primary);
+  color: white;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  border: 2px solid transparent;
+  position: relative;
+  flex: 1;
+  box-shadow: var(--shadow-card);
+}
+
+.activity-card:hover:not(.activity-completed) {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: var(--shadow-card-hover), 0 0 24px rgba(34, 211, 238, 0.25);
+}
+
+.activity-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.activity-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.activity-completed {
+  opacity: 0.7;
+}
+
+.completion-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--emerald);
+  color: #07080f;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: bold;
+  box-shadow: 0 2px 12px rgba(52, 211, 153, 0.4);
+}
+
+/* ── Flipcards ── */
+
+.flipcard-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.flipcard {
+  perspective: 1000px;
+  height: 200px;
+  cursor: pointer;
+}
+
+.flipcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flipcard.flipped .flipcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flipcard-front,
+.flipcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.flipcard-front {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: var(--shadow-card);
+}
+
+.flipcard-back {
+  background: linear-gradient(135deg, var(--emerald) 0%, #059669 100%);
+  color: white;
+  transform: rotateY(180deg);
+  box-shadow: var(--shadow-card);
+}
+
+/* ── Fill Blanks ── */
+
+.fillblank-question {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  margin: 16px 0;
+  font-size: 1.05rem;
+  line-height: 2;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.blank-input {
+  display: inline-block;
+  border: none;
+  border-bottom: 2px solid var(--primary);
+  background: rgba(34, 211, 238, 0.06);
+  color: var(--text);
+  padding: 4px 14px;
+  font-size: 0.95rem;
+  min-width: 140px;
+  margin: 0 5px;
+  text-align: center;
+  transition: all var(--transition-fast);
+  border-radius: 0;
+}
+
+.blank-input:focus {
+  border-bottom-color: var(--primary-dark);
+  outline: none;
+  box-shadow: 0 2px 0 0 var(--primary);
+  background: rgba(34, 211, 238, 0.10);
+}
+
+.blank-input.correct {
+  border-bottom-color: var(--emerald);
+  background: var(--emerald-bg);
+}
+
+.blank-input.incorrect {
+  border-bottom-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+/* ── Matching ── */
+
+.matching-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 20px 0;
+}
+
+.matching-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.matching-column h3 {
+  margin: 0 0 10px;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.match-item {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1.5px solid var(--border);
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.match-item:hover {
+  background: var(--primary-lightest);
+  border-color: var(--primary-light);
+  transform: translateX(4px);
+}
+
+.match-item.selected {
+  background: var(--primary-lightest);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.match-item.matched {
+  background: var(--emerald-bg);
+  border-color: var(--emerald);
+  cursor: default;
+  opacity: 0.7;
+}
+
+/* ── Crossword ── */
+
+.crossword-grid {
+  display: inline-grid;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 3px;
+  border-radius: var(--radius-lg);
+  margin: 20px auto;
+}
+
+.crossword-cell {
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.crossword-cell.blocked {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.crossword-cell input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: transparent;
+  outline: none;
+  color: var(--text);
+}
+
+.crossword-cell.correct {
+  background: var(--emerald-bg);
+}
+
+.crossword-clues {
+  margin: 20px 0;
+  text-align: left;
+}
+
+.crossword-clues h3 {
+  margin: 0 0 10px;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.clue-item {
+  padding: 10px 12px;
+  margin: 4px 0;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+/* ── Modal Utility Classes ── */
+
+.modal-coin-row {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-title {
+  margin: 0 0 20px;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.modal-subtitle {
+  margin-bottom: 24px;
+  color: var(--muted);
+}
+
+.activity-heading {
+  margin: 0 0 20px;
+  font-weight: 800;
+}
+
+.modal-btn-row {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.modal-btn-row button { flex: 1; }
+
+.btn-success { background: var(--emerald) !important; color: #07080f !important; }
+.btn-secondary { background: rgba(255,255,255,0.10) !important; color: var(--text) !important; }
+
+.modal-loading {
+  text-align: center;
+  padding: 40px;
+}
+
+.modal-loading p {
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.skip-wrapper {
+  margin-top: 8px;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 840px) {
+  .modal-content {
+    padding: 24px;
+    margin: 10px;
+    border-radius: var(--radius-xl);
+  }
+
+  .matching-container {
+    grid-template-columns: 1fr;
+  }
+
+  .flipcard-container {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-selector {
+    grid-template-columns: 1fr 1fr;
+  }
+}

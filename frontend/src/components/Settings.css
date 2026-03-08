@@ -1,0 +1,242 @@
+/* ═══════════════════════════════════════
+   SETTINGS — Preferences & Language
+   ═══════════════════════════════════════ */
+
+.settings-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.settings-header {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.settings-header h1 {
+  font-size: 2rem;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.settings-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-tertiary);
+}
+
+.settings-section {
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all var(--transition-base);
+}
+
+.settings-section:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(34, 211, 238, 0.15);
+}
+
+.section-header {
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-weight: 800;
+}
+
+.section-description {
+  color: var(--text-tertiary);
+  font-size: 0.88rem;
+}
+
+.translation-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--primary-lightest);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+  font-size: 0.88rem;
+  color: var(--primary);
+}
+
+.translation-notice .loading-spinner {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+}
+
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.language-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.language-card:hover:not(:disabled) {
+  border-color: rgba(34, 211, 238, 0.4);
+  background: var(--primary-lightest);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(34, 211, 238, 0.12);
+}
+
+.language-card.active {
+  border-color: var(--primary);
+  background: var(--primary-lightest);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.language-card:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.language-flag {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.language-name {
+  flex: 1;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.check-mark {
+  font-size: 1.1rem;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.settings-info {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+}
+
+.settings-info h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.settings-info ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.settings-info li {
+  padding: 5px 0;
+  padding-left: 22px;
+  position: relative;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.settings-info li::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.settings-note {
+  padding: 14px 18px;
+  background: var(--amber-bg);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  color: var(--amber);
+  line-height: 1.6;
+}
+
+.settings-note strong {
+  font-weight: 700;
+}
+
+.coming-soon-placeholder {
+  padding: 48px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.coming-soon-placeholder p {
+  margin: 0;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 768px) {
+  .settings-container {
+    padding: 20px 16px;
+  }
+
+  .settings-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .language-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-section {
+    padding: 24px;
+  }
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spinner 0.8s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}

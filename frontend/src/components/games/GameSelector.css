@@ -1,0 +1,201 @@
+/* ═══════════════════════════════════════
+   GAME SELECTOR — Overlay & Rewards
+   ═══════════════════════════════════════ */
+
+.game-selector-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(4, 5, 12, 0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: overlayFadeIn 0.25s ease;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.game-selector-content {
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* ── Coin Display ── */
+
+.coin-display {
+  background: linear-gradient(135deg, #fbbf24 0%, #fde68a 100%);
+  color: #78350f;
+  padding: 7px 16px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 3px 12px rgba(251, 191, 36, 0.3);
+  animation: coinPulse 2.5s ease infinite;
+}
+
+@keyframes coinPulse {
+  0%, 100% { box-shadow: 0 3px 12px rgba(251, 191, 36, 0.3); }
+  50% { box-shadow: 0 4px 20px rgba(251, 191, 36, 0.55); }
+}
+
+.coin-icon {
+  font-size: 1.15rem;
+  animation: coinSpin 3s linear infinite;
+}
+
+@keyframes coinSpin {
+  0%, 90% { transform: rotateY(0deg); }
+  95% { transform: rotateY(180deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+/* ── Skip Activity ── */
+
+.skip-activity-btn {
+  background: var(--gradient-primary);
+  color: #07080f;
+  border: none;
+  padding: 8px 18px;
+  border-radius: var(--radius-lg);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-primary);
+}
+
+.skip-activity-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(34, 211, 238, 0.4);
+}
+
+.skip-activity-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.skip-activity-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* ── Game Reward Toast ── */
+
+.game-reward-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--gradient-primary);
+  color: #07080f;
+  padding: 16px 24px;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 8px 32px rgba(34, 211, 238, 0.35);
+  z-index: 10001;
+  animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), toastOut 0.4s cubic-bezier(0.4, 0, 0.2, 1) 2.5s forwards;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+@keyframes toastIn {
+  from { transform: translateX(400px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes toastOut {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(400px); opacity: 0; }
+}
+
+/* ── Game Start Screen ── */
+
+.game-start-screen {
+  text-align: center;
+  padding: 40px;
+}
+
+.game-start-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+
+.game-start-name {
+  margin: 0 0 16px;
+  color: var(--primary);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.game-reward-badge {
+  background: linear-gradient(135deg, #fbbf24 0%, #fde68a 100%);
+  color: #78350f;
+  padding: 12px 24px;
+  border-radius: var(--radius-lg);
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(251, 191, 36, 0.35);
+}
+
+.game-start-instructions {
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 32px;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.game-start-btn {
+  background: var(--gradient-primary);
+  color: #07080f;
+  border: none;
+  padding: 16px 48px;
+  border-radius: var(--radius-xl);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-primary);
+  transition: all var(--transition-fast);
+}
+
+.game-start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(34, 211, 238, 0.4);
+}
+
+.game-skip-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  padding: 12px 32px;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 16px;
+  transition: all var(--transition-fast);
+}
+
+.game-skip-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.game-loading {
+  text-align: center;
+  padding: 40px;
+  color: rgba(255, 255, 255, 0.6);
+}

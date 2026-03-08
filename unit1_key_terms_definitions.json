@@ -1,0 +1,74 @@
+{
+  "unit": "Unit 1 - Diversity in the Living World",
+  "chapter": "Chapter 1 - The Living World",
+  "terms": [
+    {
+      "term": "Biodiversity",
+      "definition": "The number and types of organisms present on Earth."
+    },
+    {
+      "term": "Nomenclature",
+      "definition": "The process of standardising the naming of living organisms so each is known by the same name worldwide."
+    },
+    {
+      "term": "Identification",
+      "definition": "The process of correctly describing and recognising an organism before assigning a scientific name."
+    },
+    {
+      "term": "Binomial Nomenclature",
+      "definition": "A two-word scientific naming system using a generic name and specific epithet."
+    },
+    {
+      "term": "Classification",
+      "definition": "The process of grouping organisms into convenient categories based on observable characters."
+    },
+    {
+      "term": "Taxon (plural: taxa)",
+      "definition": "A unit of classification at any rank in the taxonomic hierarchy."
+    },
+    {
+      "term": "Taxonomy",
+      "definition": "The branch of biology dealing with characterisation, identification, classification and nomenclature of organisms."
+    },
+    {
+      "term": "Systematics",
+      "definition": "The study of organism diversity and relationships, including evolutionary relationships."
+    },
+    {
+      "term": "Species",
+      "definition": "A group of individual organisms with fundamental similarities and distinct morphological differences from closely related groups."
+    },
+    {
+      "term": "Genus",
+      "definition": "A group of related species with more characters in common compared to species of other genera."
+    },
+    {
+      "term": "Family",
+      "definition": "A group of related genera with fewer similarities than members within a genus."
+    },
+    {
+      "term": "Order",
+      "definition": "An assemblage of related families showing a few similar characters."
+    },
+    {
+      "term": "Class",
+      "definition": "A category that includes related orders."
+    },
+    {
+      "term": "Phylum",
+      "definition": "A higher category that includes related classes in animals."
+    },
+    {
+      "term": "Division",
+      "definition": "The plant equivalent of phylum, grouping related classes in plants."
+    },
+    {
+      "term": "Kingdom",
+      "definition": "The highest taxonomic category in this chapter, such as Animalia or Plantae."
+    },
+    {
+      "term": "Taxonomic Hierarchy",
+      "definition": "The ranked arrangement of categories from species to kingdom."
+    }
+  ]
+}

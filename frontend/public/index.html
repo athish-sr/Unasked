@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Interactive Biology Learning Platform - Chapter 1: The Living World"
+    />
+    <title>Unasked</title>
+    
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Google Translate Script -->
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: 'en',
+            includedLanguages: 'en,es,fr,de,hi,ar,zh-CN,ja,pt,ru,it,ko,tr,nl,pl',
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+            autoDisplay: false
+          },
+          'google_translate_element'
+        );
+      }
+      
+      // Custom doGTranslate function to programmatically change language
+      function doGTranslate(langPair) {
+        if (langPair.value) langPair = langPair.value;
+        if (langPair == '') return;
+        
+        var lang = langPair.split('|')[1];
+        var plang = location.hostname.split('.')[0];
+        
+        if (location.hostname == 'localhost' || location.hostname == '127.0.0.1') {
+          plang = 'en';
+        }
+        
+        if (typeof google !== 'undefined' && google.translate) {
+          var teCombo;
+          var sel = document.getElementsByTagName('select');
+          
+          for (var i = 0; i < sel.length; i++) {
+            if (sel[i].className.indexOf('goog-te-combo') != -1) {
+              teCombo = sel[i];
+              break;
+            }
+          }
+          
+          if (teCombo) {
+            teCombo.value = lang;
+            
+            // Trigger change event
+            var event = new Event('change');
+            teCombo.dispatchEvent(event);
+            
+            // Also try the old way
+            if (teCombo.dispatchEvent) {
+              var evt = document.createEvent('HTMLEvents');
+              evt.initEvent('change', false, true);
+              teCombo.dispatchEvent(evt);
+            }
+          } else {
+            // Fallback: try setting cookie directly
+            var cookieName = 'googtrans';
+            document.cookie = cookieName + '=/en/' + lang + '; path=/; domain=' + location.hostname;
+            document.cookie = cookieName + '=/en/' + lang;
+            location.reload();
+          }
+        }
+      }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    
+    <style>
+      /* Hide Google Translate banner and top bar */
+      .goog-te-banner-frame.skiptranslate {
+        display: none !important;
+      }
+      body {
+        top: 0px !important;
+      }
+      /* Position the Google Translate widget in top-right corner */
+      #google_translate_element {
+        display: none !important;
+      }
+      /* Style the Google Translate dropdown */
+      .goog-te-gadget {
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+      }
+      .goog-te-gadget .goog-te-combo {
+        margin: 2px 0;
+      }
+      /* Hide Google Translate top bar completely */
+      body > .skiptranslate {
+        display: none !important;
+      }
+      /* Hide the translation bar at top */
+      .goog-te-banner-frame {
+        display: none !important;
+      }
+      /* Hide rate translation popup */
+      .VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q {
+        display: none !important;
+      }
+      /* Hide all Google Translate floating elements */
+      .VIpgJd-yAWNEb-hvhgNd-aXYTce {
+        display: none !important;
+      }
+      /* Hide feedback/rating dialogs */
+      .goog-te-menu-frame {
+        max-height: 0 !important;
+        opacity: 0 !important;
+      }
+      /* Hide all iframe popups from Google Translate */
+      iframe.goog-te-menu-frame {
+        display: none !important;
+      }
+      /* Remove top padding added by Google Translate */
+      html {
+        margin-top: 0 !important;
+      }
+      /* Hide any Google floating widgets */
+      .VIpgJd-ZVi9od-xl07Ob-lTBxed {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="google_translate_element"></div>
+    <div id="root"></div>
+  </body>
+</html>
